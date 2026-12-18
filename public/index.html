@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JobRadar — Săn khách làm Web trên Facebook</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="brand">
+            <div class="brand-dot"></div>
+            <div>
+              <div class="brand-name">JobRadar</div>
+              <div class="brand-sub" id="engineBadge">Lọc từ khóa trực tiếp</div>
+            </div>
+          </div>
+
+          <nav class="sidebar-nav" aria-label="Điều hướng">
+            <button class="nav-tab active" data-tab="feed">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span>Khách tiềm năng</span>
+            </button>
+            <button class="nav-tab" data-tab="test">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span>Kiểm thử nhanh</span>
+            </button>
+            <button class="nav-tab" data-tab="facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              <span>Kết nối Facebook</span>
+              <span class="status-dot nav-status-dot" id="fbNavDot"></span>
+            </button>
+            <button class="nav-tab" data-tab="settings">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Cấu hình</span>
+            </button>
+            <button class="nav-tab" data-tab="guide">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <span>Hướng dẫn &amp; Cơ chế</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="hint">Săn Job Website trên Facebook</div>
+        </div>
+      </aside>
+
+      <main class="app-main">
+        <div class="container">
+      <!-- TAB 1: LEAD FEED -->
+      <section id="tab-feed" class="tab-panel active">
+        <div class="card scanner-card">
+          <div class="scanner-modes">
+            <button type="button" class="pill active" data-scan-mode="group">Săn Job trong Group (Khuyên dùng)</button>
+            <button type="button" class="pill" data-scan-mode="search">Tìm bài công khai theo từ khóa</button>
+          </div>
+
+          <div class="fb-search-row">
+            <input
+              type="text"
+              id="scanInput"
+              class="input"
+              value=""
+              placeholder="Dán link Facebook Group bạn đã tham gia (VD: https://www.facebook.com/groups/...)..."
+            />
+            <select id="scanDepth" class="input scan-depth" aria-label="Số lượng bài quét">
+              <option value="4">Nhanh (~15 bài)</option>
+              <option value="8" selected>Chuẩn (~30 bài)</option>
+              <option value="12">Sâu (~50 bài)</option>
+            </select>
+            <button type="button" class="btn btn-secondary" id="btnAddGroup">Lưu Group</button>
+            <button type="button" class="btn btn-secondary hidden" id="btnAddKeyword">+ Thêm từ khóa</button>
+            <button type="button" class="btn btn-primary" id="btnScanNow">
+              Quét bài thật ngay
+            </button>
+          </div>
+
+          <div id="groupListBox" class="group-list-box">
+            <div class="group-list-head">
+              <div class="inline-filter" style="flex:1;min-width:240px;">
+                <span><strong>Từ khóa tìm trong Group:</strong></span>
+                <input
+                  type="text"
+                  id="groupKeywordInput"
+                  class="input input-compact"
+                  value="làm web"
+                  placeholder="Để trống = lấy bài mới nhất"
+                  style="width:180px !important;"
+                />
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" id="btnToggleFindGroups">Tìm Group mới trên FB</button>
+                <button type="button" class="btn btn-primary btn-sm hidden" id="btnScanAllGroups">Quét tất cả Group</button>
+              </div>
+            </div>
+
+            <div class="search-filters-row" style="padding: 8px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+              <label class="switch">
+                <input type="checkbox" id="chkAutoMonitor" />
+                <span><strong>Tự động quét định kỳ</strong></span>
+              </label>
+              <select id="selMonitorInterval" class="input input-compact">
+                <option value="10">Mỗi 10 phút</option>
+                <option value="15" selected>Mỗi 15 phút</option>
+                <option value="30">Mỗi 30 phút</option>
+                <option value="60">Mỗi 60 phút</option>
+              </select>
+              <span class="hint" id="monitorStatusText">Đang tắt</span>
+            </div>
+
+            <div id="findGroupPanel" class="hidden" style="display:flex;flex-direction:column;gap:8px;padding-top:6px;border-top:1px solid var(--border);">
+              <div class="fb-search-row">
+                <input
+                  type="text"
+                  id="findGroupInput"
+                  class="input"
+                  value="thiết kế website"
+                  placeholder="Nhập chủ đề Group (VD: thiết kế website, freelancer Việt Nam, chủ shop...)..."
+                />
+                <button type="button" class="btn btn-primary btn-sm" id="btnFindGroups">Tìm Group</button>
+              </div>
+              <div class="chip-row">
+                <button type="button" class="chip-btn" data-gq="thiết kế website">thiết kế website</button>
+                <button type="button" class="chip-btn" data-gq="lập trình web">lập trình web</button>
+                <button type="button" class="chip-btn" data-gq="freelancer Việt Nam">freelancer Việt Nam</button>
+                <button type="button" class="chip-btn" data-gq="tìm việc freelancer">tìm việc freelancer</button>
+                <button type="button" class="chip-btn" data-gq="cộng đồng WordPress">cộng đồng WordPress</button>
+                <button type="button" class="chip-btn" data-gq="SEO website">SEO website</button>
+                <button type="button" class="chip-btn" data-gq="chủ shop online">chủ shop online</button>
+                <button type="button" class="chip-btn" data-gq="khởi nghiệp kinh doanh">khởi nghiệp kinh doanh</button>
+                <button type="button" class="chip-btn" data-gq="chạy quảng cáo Facebook">chạy quảng cáo Facebook</button>
+              </div>
+              <div id="foundGroupsList" class="saved-groups-list"></div>
+            </div>
+
+            <div id="savedGroupsList" class="saved-groups-list"></div>
+          </div>
+
+          <div id="searchFiltersBox" class="search-filters-box hidden">
+            <div class="search-filters-row">
+              <label class="inline-filter">
+                <span>Bài viết của:</span>
+                <select id="filterPostsFrom" class="input input-compact">
+                  <option value="">Tất cả</option>
+                  <option value="Nhóm của bạn">Nhóm của bạn</option>
+                  <option value="Nhóm và trang công khai">Nhóm &amp; trang công khai</option>
+                  <option value="Mọi người">Mọi người</option>
+                </select>
+              </label>
+
+              <label class="inline-filter">
+                <span>Ngày đăng:</span>
+                <select id="filterDatePosted" class="input input-compact">
+                  <option value="">Bất kỳ</option>
+                  <option value="today">Hôm nay</option>
+                  <option value="month">Tháng này</option>
+                  <option value="2026">Năm 2026</option>
+                  <option value="2025">Năm 2025</option>
+                </select>
+              </label>
+
+              <label class="switch">
+                <input type="checkbox" id="filterRecentPosts" checked />
+                <span>Chỉ "Bài viết mới đây"</span>
+              </label>
+
+              <label class="switch">
+                <input type="checkbox" id="filterExactPhrase" />
+                <span>Khớp chính xác cụm từ</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="chip-row hidden" id="scanChips">
+            <button type="button" class="chip-btn active" data-q="cần làm web">cần làm web</button>
+            <button type="button" class="chip-btn active" data-q="ai nhận làm web">ai nhận làm web</button>
+            <button type="button" class="chip-btn active" data-q="tìm bạn làm web">tìm bạn làm web</button>
+            <button type="button" class="chip-btn" data-q="tìm bên làm web">tìm bên làm web</button>
+            <button type="button" class="chip-btn" data-q="báo giá làm web">báo giá làm web</button>
+            <button type="button" class="chip-btn" data-q="cần làm web bán hàng">cần làm web bán hàng</button>
+            <button type="button" class="chip-btn" data-q="cần làm landing page">cần làm landing page</button>
+            <button type="button" class="chip-btn" data-q="ai nhận làm landing page">ai nhận làm landing page</button>
+            <button type="button" class="chip-btn" data-q="tìm dev làm web">tìm dev làm web</button>
+            <button type="button" class="chip-btn" data-q="cần sửa web">cần sửa web</button>
+            <button type="button" class="chip-btn" data-q="tìm người sửa web">tìm người sửa web</button>
+            <button type="button" class="chip-action" id="btnClearKeywords">Bỏ chọn hết</button>
+          </div>
+
+          <div class="scanner-live-msg hidden" id="scannerLiveMsg"></div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Tổng bài đã quét</div>
+            <div class="stat-value" id="statScanned">0</div>
+          </div>
+          <div class="stat-card stat-highlight">
+            <div class="stat-label">Bài viết phù hợp</div>
+            <div class="stat-value" id="statQualified">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Đã loại bỏ (Rác/QC)</div>
+            <div class="stat-value" id="statRejected">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Đã báo Telegram</div>
+            <div class="stat-value" id="statTelegram">0</div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-pills">
+            <button class="pill active" data-status="all">Bài phù hợp</button>
+            <button class="pill" data-status="uncontacted">Chưa liên hệ</button>
+            <button class="pill" data-status="contacted">Đã liên hệ</button>
+            <button class="pill" data-status="won">Đã chốt</button>
+            <button class="pill" data-status="rejected">Đã loại bỏ</button>
+          </div>
+          <div class="toolbar-right">
+            <input
+              type="search"
+              id="searchInput"
+              class="input input-search"
+              placeholder="Tìm theo từ khóa, ngân sách, group..."
+            />
+            <button class="btn btn-secondary" id="btnExportExcel">Xuất Excel</button>
+            <button class="btn btn-ghost" id="btnRefresh">Làm mới</button>
+            <button class="btn btn-ghost danger" id="btnClearAll">Xóa hết</button>
+          </div>
+        </div>
+
+        <div id="leadsList" class="leads-list"></div>
+      </section>
+
+      <!-- TAB 2: QUICK TEST -->
+      <section id="tab-test" class="tab-panel">
+        <div class="card form-card">
+          <div class="section-head">
+            <h2>Kiểm thử bộ lọc 2 lớp</h2>
+            <p>Dán nội dung một bài viết Facebook bất kỳ để kiểm tra tốc độ và độ chính xác của bộ lọc.</p>
+          </div>
+
+          <form id="testForm" class="stack">
+            <div class="grid-2">
+              <label class="field">
+                <span>Tên người đăng (tùy chọn)</span>
+                <input type="text" id="testAuthor" class="input" placeholder="VD: Nguyễn Minh Anh" />
+              </label>
+              <label class="field">
+                <span>Tên Group (tùy chọn)</span>
+                <input type="text" id="testGroup" class="input" placeholder="VD: Hội Chủ Shop Online" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Link bài viết gốc (tùy chọn)</span>
+              <input type="url" id="testUrl" class="input" placeholder="https://www.facebook.com/groups/..." />
+            </label>
+
+            <label class="field">
+              <span>Nội dung bài viết *</span>
+              <textarea
+                id="testContent"
+                class="textarea"
+                rows="5"
+                required
+                placeholder="Dán nội dung bài đăng tìm người làm website hoặc bài quảng cáo để test..."
+              ></textarea>
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="btnRunTest">Phân tích ngay</button>
+              <span class="hint">Kết quả cũng sẽ được lưu vào danh sách để bạn theo dõi.</span>
+            </div>
+          </form>
+
+          <div id="testResult" class="test-result hidden"></div>
+        </div>
+      </section>
+
+      <!-- TAB: FACEBOOK CONNECTION -->
+      <section id="tab-facebook" class="tab-panel">
+        <div class="card form-card stack" style="max-width: 640px;">
+          <div class="section-head">
+            <h2>Kết nối tài khoản Facebook</h2>
+            <p>Đăng nhập 1 lần duy nhất trên cửa sổ Chrome riêng — phiên đăng nhập được lưu cục bộ trên máy của bạn để quét bài thật và mở thẳng bài viết gốc.</p>
+          </div>
+
+          <div class="fb-connect-box">
+            <div class="scanner-status">
+              <span class="status-dot" id="fbStatusDot"></span>
+              <span id="fbStatusText">Đang kiểm tra trạng thái Facebook...</span>
+            </div>
+            <div class="form-actions" style="margin-top: 14px;">
+              <button type="button" class="btn btn-primary" id="btnFbLogin">
+                Đăng nhập Facebook (1 lần)
+              </button>
+              <button type="button" class="btn btn-secondary hidden" id="btnFbClose">
+                Đóng cửa sổ Chrome
+              </button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <div class="label-strong">Lưu ý bảo mật</div>
+            <p>
+              Tool không lưu mật khẩu hay gửi cookie ra ngoài. Hồ sơ trình duyệt nằm hoàn toàn trong thư mục <code>data/fb-profile/</code> trên máy bạn.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SETTINGS -->
+      <section id="tab-settings" class="tab-panel">
+        <div class="settings-grid">
+          <form id="settingsForm" class="card form-card stack">
+            <div class="section-head">
+              <h2>Cấu hình Từ khóa lọc &amp; Liên hệ</h2>
+              <p>Lọc trực tiếp bằng từ khóa (không qua LLM/AI) — tốc độ tức thì, lấy đúng bài viết khớp nhu cầu làm website.</p>
+            </div>
+
+            <label class="field">
+              <span>Từ khóa cần có (mỗi dòng hoặc cách nhau bằng dấu phẩy — để trống để lấy tất cả bài quét được)</span>
+              <textarea id="setWhitelist" class="textarea" rows="4"></textarea>
+            </label>
+
+            <label class="field">
+              <span>Từ khóa loại trừ / Blacklist (bài quảng cáo, tuyển full-time, bán khóa học...)</span>
+              <textarea id="setBlacklist" class="textarea" rows="4"></textarea>
+            </label>
+
+            <hr class="divider" />
+
+            <div class="row-between">
+              <div>
+                <div class="label-strong">Thông báo Telegram tức thì</div>
+                <div class="hint">Bắn tin nhắn kèm link bài gốc ngay khi quét thấy bài phù hợp.</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setTelegramEnabled" />
+                <span>Bật</span>
+              </label>
+            </div>
+
+            <div class="grid-2">
+              <label class="field">
+                <span>Telegram Bot Token</span>
+                <input type="password" id="setTelegramToken" class="input" placeholder="123456:ABC-DEF..." autocomplete="off" />
+              </label>
+              <label class="field">
+                <span>Telegram Chat ID</span>
+                <input type="text" id="setTelegramChatId" class="input" placeholder="-1001234567890" />
+              </label>
+            </div>
+
+            <div>
+              <button type="button" class="btn btn-secondary" id="btnTestTelegram">Gửi tin nhắn thử Telegram</button>
+            </div>
+
+            <hr class="divider" />
+
+            <div>
+              <div class="label-strong">Hồ sơ liên hệ (Tự động chèn vào mẫu tin nhắn)</div>
+              <div class="hint">Giúp tạo sẵn câu comment &amp; tin nhắn Zalo/Messenger chuyên nghiệp trong 1 click.</div>
+            </div>
+
+            <div class="grid-2">
+              <label class="field">
+                <span>Tên bạn / Team</span>
+                <input type="text" id="setSenderName" class="input" placeholder="VD: Bằng / Team Web Studio" />
+              </label>
+              <label class="field">
+                <span>Số Zalo của bạn</span>
+                <input type="text" id="setSenderZalo" class="input" placeholder="VD: 0912345678" />
+              </label>
+            </div>
+
+            <div class="grid-2">
+              <label class="field">
+                <span>Link Portfolio / Website của bạn</span>
+                <input type="url" id="setPortfolioUrl" class="input" placeholder="https://portfolio-cua-ban.com" />
+              </label>
+              <label class="field">
+                <span>Mô tả ngắn năng lực</span>
+                <input type="text" id="setBioNote" class="input" placeholder="VD: chuyên web bán hàng &amp; landing page" />
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Lưu cấu hình</button>
+            </div>
+          </form>
+
+          <aside class="card form-card stack">
+            <div class="section-head">
+              <h2>Hướng dẫn sử dụng trực tiếp</h2>
+              <p>Mọi thao tác tìm kiếm, quét bài thật, lọc khách và liên hệ đều chạy gọn trong một màn hình — không cần cài Extension.</p>
+            </div>
+
+            <ol class="guide-list">
+              <li>Ở tab <strong>Khách tiềm năng</strong>, bấm <strong>Đăng nhập Facebook (1 lần)</strong>. Một cửa sổ Chrome riêng sẽ mở ra để bạn đăng nhập tài khoản Facebook của mình (phiên đăng nhập được lưu cục bộ trong máy).</li>
+              <li>Chọn <strong>Quét theo từ khóa</strong> (VD: <code>cần tìm người làm web</code>) hoặc dán <strong>link Facebook Group</strong> rồi bấm <strong>Quét bài thật ngay</strong>.</li>
+              <li>Hệ thống tự cuộn trang, bấm mở rộng nội dung, trích xuất link bài gốc, SĐT/Zalo, Email và lọc qua 2 lớp (Regex + AI).</li>
+              <li>Bấm <strong>Đi đến bài viết ↗</strong> hoặc <strong>Liên hệ nhanh</strong> để nhắn Zalo / Messenger / Comment chỉ trong 1 click.</li>
+            </ol>
+
+            <div class="info-box">
+              <div class="label-strong">Mẹo tăng độ chính xác lên &gt; 95%</div>
+              <p>
+                Nhập thêm <strong>Gemini API Key</strong> (miễn phí hạn mức cao) hoặc <strong>OpenAI API Key</strong> ở cột bên trái, và bấm <strong>✓ Chuẩn khách</strong> / <strong>✕ Spam</strong> trên các bài đã quét để AI tự học theo tiêu chuẩn của bạn.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 4: GUIDE & ARCHITECTURE -->
+      <section id="tab-guide" class="tab-panel">
+        <div class="stack" style="gap: 18px;">
+          <div class="card form-card">
+            <div class="section-head">
+              <h2>1. Hướng dẫn cài đặt &amp; chạy độc lập (Windows / macOS)</h2>
+              <p>Ứng dụng chạy hoàn toàn bằng Node.js thuần — không cần AI Agent, không cần cài Extension, không cần API Key trả phí.</p>
+            </div>
+
+            <div class="grid-2">
+              <div class="guide-box">
+                <div class="label-strong">Yêu cầu trên máy</div>
+                <ul class="clean-list">
+                  <li><strong>Node.js v18 trở lên</strong> (tải miễn phí tại <code>nodejs.org</code>).</li>
+                  <li><strong>Google Chrome</strong> phiên bản bình thường đã cài sẵn trên máy.</li>
+                </ul>
+              </div>
+
+              <div class="guide-box">
+                <div class="label-strong">Lệnh khởi chạy (Terminal / CMD)</div>
+                <pre class="code-block">cd fb-lead-hunter
+npm install
+npm start</pre>
+                <div class="hint" style="margin-top:6px;">Sau đó mở trình duyệt vào <code>http://localhost:3456</code></div>
+              </div>
+            </div>
+
+            <div class="info-box" style="margin-top: 14px;">
+              <div class="label-strong">Lưu ý bảo mật khi bàn giao source code</div>
+              <p>
+                Chỉ gửi các file/thư mục: <code>server/</code>, <code>public/</code>, <code>package.json</code>, <code>README.md</code>, <code>.env.example</code>.
+                <strong>Không gửi kèm thư mục <code>data/</code></strong> (vì <code>data/fb-profile/</code> chứa phiên đăng nhập Facebook cá nhân của bạn) và không cần gửi <code>node_modules/</code>.
+              </p>
+            </div>
+          </div>
+
+          <div class="card form-card">
+            <div class="section-head">
+              <h2>2. Cơ chế hoạt động của hệ thống</h2>
+              <p>Quy trình 4 bước từ lúc kết nối Facebook đến khi tiếp cận khách hàng:</p>
+            </div>
+
+            <div class="flow-grid">
+              <div class="flow-step">
+                <div class="flow-num">01</div>
+                <div class="label-strong">Phiên Chrome cục bộ</div>
+                <p>Dùng <code>playwright-core</code> mở Google Chrome với hồ sơ riêng tại <code>data/fb-profile/</code>. Bạn đăng nhập 1 lần ở menu <strong>Kết nối Facebook</strong>, hệ thống không lưu mật khẩu và giữ phiên trực tiếp trên máy bạn.</p>
+              </div>
+
+              <div class="flow-step">
+                <div class="flow-num">02</div>
+                <div class="label-strong">Quét đa tab &amp; Bắt GraphQL</div>
+                <p>Mở song song tối đa 3 tab (1 từ khóa = 1 tab) hoặc duyệt danh sách Group theo bài mới nhất. Thu thập bài ngay sau từng nhịp cuộn (chống Facebook gỡ DOM), đồng thời bắt gói tin GraphQL nội bộ để lấy chính xác link bài viết gốc (<code>pfbid...</code>) và trả kết quả về ngay khi từng tab xong.</p>
+              </div>
+
+              <div class="flow-step">
+                <div class="flow-num">03</div>
+                <div class="label-strong">Lọc 3 lớp thuần từ khóa (&lt; 1ms)</div>
+                <p>Chặn tên Fanpage Agency/Tuyển dụng → Chặn cụm từ chào hàng/HR (Blacklist) &amp; bỏ dòng footer <code>Website: http...</code> → Bắt buộc có chủ đề làm Website + tín hiệu Người Mua hỏi thuê. Bài bị loại vẫn lưu ở tab <strong>Đã loại bỏ</strong> kèm lý do rõ ràng.</p>
+              </div>
+
+              <div class="flow-step">
+                <div class="flow-num">04</div>
+                <div class="label-strong">Liên hệ 1-Click &amp; Mini CRM</div>
+                <p>Tự trích xuất SĐT/Zalo, Email, link Messenger từ bài viết. Bấm <strong>Đi đến bài viết ↗</strong> để mở thẳng trên Chrome đã đăng nhập, hoặc bấm <strong>Liên hệ nhanh</strong> để copy mẫu Comment/Zalo/Messenger và theo dõi trạng thái chốt đơn.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card form-card">
+            <div class="section-head">
+              <h2>3. Mẹo săn nhiều khách thật &amp; an toàn tài khoản</h2>
+              <p>Kinh nghiệm thực tế khi vận hành hàng ngày:</p>
+            </div>
+            <ul class="clean-list">
+              <li><strong>Ưu tiên chế độ "Săn Job trong Group":</strong> Phần lớn khách thật đăng tìm dev/làm web nằm trong các Group Freelancer, Chủ shop, Marketing, WordPress (kể cả Group kín — tool đọc được hết các Group bạn đã tham gia).</li>
+              <li><strong>Dùng "Tìm Group mới trên FB":</strong> Tìm các Group trên 10K thành viên &amp; 5+ bài/ngày, bấm <em>Mở để tham gia ↗</em> tự bấm tham gia (tránh auto-join hàng loạt gây checkpoint) rồi bấm <em>+ Lưu quét</em>.</li>
+              <li><strong>Tùy biến từ khóa theo ngách:</strong> Vào menu <strong>Cấu hình</strong> để thêm từ khóa loại trừ nếu thấy dạng bài quảng cáo mới, hoặc thêm từ khóa riêng theo công nghệ bạn làm (WordPress, NextJS, Shopify...).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- MODAL LIÊN HỆ NHANH (1-CLICK OUTREACH) -->
+    <div id="outreachModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <h3 id="modalTitle">Liên hệ khách hàng</h3>
+            <div class="hint" id="modalSub"></div>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="btnCloseModal">Đóng</button>
+        </div>
+
+        <div id="modalContacts" class="modal-contacts"></div>
+
+        <div class="tabs modal-tabs">
+          <button type="button" class="tab active" data-tpl="comment">Mẫu Comment</button>
+          <button type="button" class="tab" data-tpl="inbox">Mẫu Inbox / Zalo</button>
+          <button type="button" class="tab" data-tpl="followup">Follow-up 24h</button>
+        </div>
+
+        <label class="field">
+          <span>Nội dung tin nhắn (có thể sửa nhanh trước khi gửi)</span>
+          <textarea id="modalMessage" class="textarea" rows="5"></textarea>
+        </label>
+
+        <div id="modalActions" class="modal-actions"></div>
+
+        <hr class="divider" />
+
+        <div class="grid-2">
+          <label class="field">
+            <span>Trạng thái chăm sóc</span>
+            <select id="modalStatus" class="input">
+              <option value="new">Mới (Chưa liên hệ)</option>
+              <option value="commented">Đã comment bài viết</option>
+              <option value="messaged">Đã nhắn Inbox / Zalo</option>
+              <option value="discussing">Đang trao đổi / báo giá</option>
+              <option value="won">Đã chốt dự án</option>
+              <option value="ignored">Bỏ qua</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Ghi chú theo dõi</span>
+            <input type="text" id="modalNote" class="input" placeholder="VD: Đã gửi báo giá 12tr, hẹn T5..." />
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" id="btnSaveContact">Lưu trạng thái &amp; ghi chú</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

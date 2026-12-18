@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+
+# Dữ liệu cục bộ & phiên đăng nhập Facebook cá nhân (TUYỆT ĐỐI KHÔNG PUSH)
+data/
+.env
+.env.local
+
+# OS & Logs
+.DS_Store
+*.log

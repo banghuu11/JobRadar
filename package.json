@@ -1,0 +1,16 @@
+{
+  "name": "jobradar",
+  "version": "1.0.0",
+  "description": "JobRadar — Tool quét & lọc khách hàng có nhu cầu làm website trên Facebook",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "playwright-core": "^1.66.1",
+    "xlsx": "^0.18.5"
+  }
+}
