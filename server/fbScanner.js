@@ -50,12 +50,20 @@ function cleanPostUrl(url = '') {
  * Quét đệ quy JSON từ GraphQL / SSR <script type="application/json"> của Facebook
  * để ghép chính xác nội dung bài viết (message.text) với link bài viết thật (wwwURL / permalink_url).
  */
-function indexGraphqlPayload(obj, urlMap, inheritedUrl = '', inheritedPostId = '', inheritedAuthorType = '', depth = 0) {
+function indexGraphqlPayload(
+  obj,
+  urlMap,
+  inheritedUrl = '',
+  inheritedPostId = '',
+  inheritedAuthorType = '',
+  inheritedCreationTime = 0,
+  depth = 0
+) {
   if (!obj || typeof obj !== 'object' || depth > 28) return;
 
   if (Array.isArray(obj)) {
     for (const item of obj) {
-      indexGraphqlPayload(item, urlMap, inheritedUrl, inheritedPostId, inheritedAuthorType, depth + 1);
+      indexGraphqlPayload(item, urlMap, inheritedUrl, inheritedPostId, inheritedAuthorType, inheritedCreationTime, depth + 1);
     }
     return;
   }
@@ -63,6 +71,7 @@ function indexGraphqlPayload(obj, urlMap, inheritedUrl = '', inheritedPostId = '
   let currentUrl = inheritedUrl;
   let currentPostId = inheritedPostId;
   let currentAuthorType = inheritedAuthorType;
+  let currentCreationTime = inheritedCreationTime;
 
   const candidateUrls = [obj.wwwURL, obj.permalink_url, obj.url, obj.shareable_url];
   for (const cand of candidateUrls) {
@@ -73,7 +82,11 @@ function indexGraphqlPayload(obj, urlMap, inheritedUrl = '', inheritedPostId = '
   }
 
   if (Array.isArray(obj.actors) && obj.actors[0]?.__typename) {
-    currentAuthorType = obj.actors[0].__typename; // 'User' | 'Page' | 'AnonymousAuthor'
+    currentAuthorType = obj.actors[0].__typename;
+  }
+
+  if (typeof obj.creation_time === 'number' && obj.creation_time > 1000000000) {
+    currentCreationTime = obj.creation_time;
   }
 
   if (typeof obj.post_id === 'string' && obj.post_id.length >= 6) {
@@ -95,14 +108,15 @@ function indexGraphqlPayload(obj, urlMap, inheritedUrl = '', inheritedPostId = '
       urlMap.set(key, {
         postUrl: currentUrl,
         postId: currentPostId || '',
-        authorType: currentAuthorType || ''
+        authorType: currentAuthorType || '',
+        creationTime: currentCreationTime || 0
       });
     }
   }
 
   for (const val of Object.values(obj)) {
     if (val && typeof val === 'object') {
-      indexGraphqlPayload(val, urlMap, currentUrl, currentPostId, currentAuthorType, depth + 1);
+      indexGraphqlPayload(val, urlMap, currentUrl, currentPostId, currentAuthorType, currentCreationTime, depth + 1);
     }
   }
 }
@@ -762,6 +776,19 @@ async function scanSinglePage(page, { mode = 'search', query = '', groupUrl = ''
                 ? `https://www.facebook.com/groups/${defaultGroupSlug}/`
                 : '';
 
+            // Trích thời gian đăng bài hiển thị trên DOM (VD: "9 tháng 4", "2 giờ", "5 phút", "Hôm qua")
+            const timeRegex =
+              /^(\d+\s*(giây|phút|giờ|ngày|tuần|tháng|năm|s|m|h|d|w|y)|vừa xong|hôm qua|just now|yesterday|\d{1,2}\s+tháng\s+\d{1,2}(?:,\s*\d{4})?(?:\s+lúc\s+\d{1,2}:\d{2})?)$/i;
+            let postTimeText = '';
+            const timeCandidates = Array.from(container.querySelectorAll('a[role="link"], span'));
+            for (const el of timeCandidates.slice(0, 45)) {
+              const t = (el.innerText || '').trim();
+              if (t && t.length <= 32 && timeRegex.test(t)) {
+                postTimeText = t;
+                break;
+              }
+            }
+
             posts.push({
               postId,
               authorName,
@@ -770,6 +797,7 @@ async function scanSinglePage(page, { mode = 'search', query = '', groupUrl = ''
               groupUrl: groupUrlFound,
               postUrl,
               isExactUrl,
+              postTimeText,
               content
             });
           }
@@ -841,6 +869,9 @@ async function scanSinglePage(page, { mode = 'search', query = '', groupUrl = ''
         }
         if (hit.authorType) {
           post.authorType = hit.authorType;
+        }
+        if (hit.creationTime) {
+          post.postTimestamp = new Date(hit.creationTime * 1000).toISOString();
         }
       }
     }

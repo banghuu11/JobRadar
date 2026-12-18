@@ -66,6 +66,8 @@ async function processSinglePost(db, rawPost, { skipTelegram = false, dropReject
     groupUrl,
     postUrl,
     isExactUrl,
+    postTimestamp: rawPost.postTimestamp || null,
+    postTimeText: String(rawPost.postTimeText || '').trim(),
     content,
     contacts,
     seedingWarning,
@@ -491,6 +493,9 @@ app.get('/api/leads/export', (req, res) => {
 
   const rows = items.map((l, idx) => ({
     STT: idx + 1,
+    'Thời gian đăng bài': l.postTimestamp
+      ? new Date(l.postTimestamp).toLocaleString('vi-VN')
+      : l.postTimeText || 'Chưa rõ',
     'Thời gian quét': l.ingestedAt ? new Date(l.ingestedAt).toLocaleString('vi-VN') : '',
     'Người đăng': l.authorName || '',
     'Nguồn / Group': l.groupName || '',

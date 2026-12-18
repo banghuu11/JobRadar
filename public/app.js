@@ -44,7 +44,8 @@ function formatTime(iso) {
     hour: '2-digit',
     minute: '2-digit',
     day: '2-digit',
-    month: '2-digit'
+    month: '2-digit',
+    year: 'numeric'
   });
 }
 
@@ -110,12 +111,18 @@ function renderLeadCard(lead) {
     .map(([val, label]) => `<option value="${val}" ${val === cStatus ? 'selected' : ''}>${label}</option>`)
     .join('');
 
+  const postTimeDisplay = lead.postTimestamp
+    ? `Đăng lúc ${formatTime(lead.postTimestamp)}`
+    : lead.postTimeText
+      ? `Đăng: ${lead.postTimeText}`
+      : `Quét lúc ${formatTime(lead.ingestedAt)}`;
+
   return `
     <article class="lead-card ${isRejected ? '' : 'is-qualified'}" data-id="${lead.id}">
       <div class="lead-header">
         <div class="lead-meta">
           <div class="lead-author">${escapeHtml(lead.authorName)}</div>
-          <div class="lead-sub">${escapeHtml(lead.groupName)} · ${formatTime(lead.ingestedAt)}</div>
+          <div class="lead-sub">${escapeHtml(lead.groupName)} · ${escapeHtml(postTimeDisplay)}</div>
         </div>
         <div class="badges">
           ${typeBadge}
