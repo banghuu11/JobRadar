@@ -103,6 +103,39 @@
               </div>
             </div>
 
+            <div class="search-filters-row" style="padding: 8px 0; border-top: 1px solid var(--border);">
+              <label class="inline-filter">
+                <span>Ngày đăng:</span>
+                <select id="groupFilterDate" class="input input-compact">
+                  <option value="">Bất kỳ</option>
+                  <option value="today">Hôm nay</option>
+                  <option value="month">Tháng này</option>
+                  <option value="2026">Năm 2026</option>
+                  <option value="2025">Năm 2025</option>
+                </select>
+              </label>
+
+              <label class="switch">
+                <input type="checkbox" id="groupFilterRecent" checked />
+                <span>Chỉ "Bài viết mới đây"</span>
+              </label>
+
+              <label class="switch">
+                <input type="checkbox" id="groupFilterExact" />
+                <span>Khớp chính xác cụm từ</span>
+              </label>
+            </div>
+
+            <div class="chip-row" id="groupKeywordChips">
+              <button type="button" class="chip-btn" data-gkw="cần làm web">cần làm web</button>
+              <button type="button" class="chip-btn" data-gkw="làm web">làm web</button>
+              <button type="button" class="chip-btn" data-gkw="ai nhận làm web">ai nhận làm web</button>
+              <button type="button" class="chip-btn" data-gkw="báo giá làm web">báo giá làm web</button>
+              <button type="button" class="chip-btn" data-gkw="cần làm landing page">landing page</button>
+              <button type="button" class="chip-btn" data-gkw="cần sửa web">cần sửa web</button>
+              <button type="button" class="chip-btn" data-gkw="">Để trống (mới nhất)</button>
+            </div>
+
             <div class="search-filters-row" style="padding: 8px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
               <label class="switch">
                 <input type="checkbox" id="chkAutoMonitor" />

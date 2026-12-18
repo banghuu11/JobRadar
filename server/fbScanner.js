@@ -441,10 +441,18 @@ function buildTargetUrl({ mode, query, groupUrl, filters = {} }) {
     const clean = groupUrl.trim();
     const u = new URL(clean.startsWith('http') ? clean : `https://${clean}`);
     const slugMatch = u.pathname.match(/\/groups\/([^/?#]+)/);
-    const groupKeyword = String(query || '').trim();
-    // Nếu có từ khóa nội bộ -> tìm thẳng bên trong Group (/groups/<slug>/search/?q=...)
+    let groupKeyword = String(query || '').trim();
+    // Nếu có từ khóa nội bộ -> tìm thẳng bên trong Group (/groups/<slug>/search/?q=...&filters=...)
     if (slugMatch && slugMatch[1] && groupKeyword) {
-      return `https://www.facebook.com/groups/${slugMatch[1]}/search/?q=${encodeURIComponent(groupKeyword)}`;
+      if (filters?.exactPhrase && !groupKeyword.startsWith('"') && !groupKeyword.endsWith('"')) {
+        groupKeyword = `"${groupKeyword}"`;
+      }
+      const encodedFilters = encodeFbSearchFilters({
+        recentPosts: Boolean(filters?.recentPosts),
+        datePosted: filters?.datePosted || ''
+      });
+      const filterQuery = encodedFilters ? `&filters=${encodeURIComponent(encodedFilters)}` : '';
+      return `https://www.facebook.com/groups/${slugMatch[1]}/search/?q=${encodeURIComponent(groupKeyword)}${filterQuery}`;
     }
     if (!u.searchParams.has('sorting_setting')) {
       u.searchParams.set('sorting_setting', 'CHRONOLOGICAL');

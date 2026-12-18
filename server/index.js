@@ -250,7 +250,7 @@ app.post('/api/scanner/scan', async (req, res) => {
   }
 });
 
-async function executeSavedGroupsScan({ groupKeyword = '', scrollRounds = 4 } = {}) {
+async function executeSavedGroupsScan({ groupKeyword = '', scrollRounds = 4, filters = {} } = {}) {
   const db = loadDb();
   const groups = (db.settings.targetGroups || []).filter((g) => g && g.url && !g.url.includes('example'));
   if (!groups.length) {
@@ -261,8 +261,8 @@ async function executeSavedGroupsScan({ groupKeyword = '', scrollRounds = 4 } = 
     };
   }
 
-  const rounds = Math.max(1, Math.min(8, Number(scrollRounds) || 4));
-  const maxPosts = rounds >= 8 ? 30 : 20;
+  const rounds = Math.max(1, Math.min(12, Number(scrollRounds) || 4));
+  const maxPosts = rounds >= 12 ? 40 : rounds >= 8 ? 30 : 20;
   let totalScanned = 0;
   let totalQualified = 0;
   let totalDuplicates = 0;
@@ -273,7 +273,8 @@ async function executeSavedGroupsScan({ groupKeyword = '', scrollRounds = 4 } = 
       mode: 'group',
       groupUrl: grp.url,
       query: groupKeyword,
-      maxPosts
+      maxPosts,
+      filters
     });
 
     if (!scanRes.ok) {
@@ -311,7 +312,8 @@ app.post('/api/scanner/scan-groups', async (req, res) => {
   try {
     const result = await executeSavedGroupsScan({
       groupKeyword: req.body?.groupKeyword ?? '',
-      scrollRounds: req.body?.scrollRounds ?? 4
+      scrollRounds: req.body?.scrollRounds ?? 4,
+      filters: req.body?.filters || {}
     });
     if (!result.ok) {
       return res.status(result.statusCode || 400).json(result);

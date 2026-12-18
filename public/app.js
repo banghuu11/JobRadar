@@ -457,6 +457,20 @@ $('#savedGroupsList').addEventListener('click', async (e) => {
   }
 });
 
+function getGroupFilters() {
+  return {
+    datePosted: $('#groupFilterDate')?.value || '',
+    recentPosts: Boolean($('#groupFilterRecent')?.checked),
+    exactPhrase: Boolean($('#groupFilterExact')?.checked)
+  };
+}
+
+$('#groupKeywordChips')?.addEventListener('click', (e) => {
+  const chip = e.target.closest('.chip-btn');
+  if (!chip) return;
+  $('#groupKeywordInput').value = chip.dataset.gkw ?? '';
+});
+
 $('#btnScanAllGroups').addEventListener('click', async () => {
   if (state.isScanning) return;
   state.isScanning = true;
@@ -474,7 +488,8 @@ $('#btnScanAllGroups').addEventListener('click', async () => {
       method: 'POST',
       body: JSON.stringify({
         groupKeyword: $('#groupKeywordInput').value.trim(),
-        scrollRounds: Number($('#scanDepth').value)
+        scrollRounds: Number($('#scanDepth').value),
+        filters: getGroupFilters()
       })
     });
     const msg = `Đã quét ${res.groupsScanned} Group (${res.scanned} bài, loại ${res.droppedJunk} bài không liên quan) → lọc ra ${res.qualified} khách đạt chuẩn!`;
@@ -734,7 +749,8 @@ async function runDirectScan() {
             groupUrl: val,
             query: $('#groupKeywordInput').value.trim(),
             scrollRounds,
-            maxPosts
+            maxPosts,
+            filters: getGroupFilters()
           }
         : {
             mode: 'search',
