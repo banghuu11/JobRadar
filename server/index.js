@@ -21,7 +21,8 @@ import {
   scanFacebookMulti,
   findFacebookGroups,
   openPostInBrowser,
-  closeBrowser
+  closeBrowser,
+  logoutFacebook
 } from './fbScanner.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -143,6 +144,15 @@ app.post('/api/scanner/close', async (_req, res) => {
     res.json(result);
   } catch (err) {
     res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
+app.post('/api/scanner/logout', async (_req, res) => {
+  try {
+    const result = await logoutFacebook();
+    res.json(result);
+  } catch (err) {
+    res.status(400).json({ ok: false, error: err.message });
   }
 });
 

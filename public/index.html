@@ -307,6 +307,9 @@
               <button type="button" class="btn btn-secondary hidden" id="btnFbClose">
                 Đóng cửa sổ Chrome
               </button>
+              <button type="button" class="btn btn-ghost danger hidden" id="btnFbLogout">
+                Đăng xuất Facebook
+              </button>
             </div>
           </div>
 
@@ -428,8 +431,41 @@
         <div class="stack" style="gap: 18px;">
           <div class="card form-card">
             <div class="section-head">
-              <h2>1. Hướng dẫn cài đặt &amp; chạy độc lập (Windows / macOS)</h2>
-              <p>Ứng dụng chạy hoàn toàn bằng Node.js thuần — không cần AI Agent, không cần cài Extension, không cần API Key trả phí.</p>
+              <h2>Flow sử dụng chính (4 bước săn khách chuẩn nhất)</h2>
+              <p>Làm đúng 4 bước theo thứ tự dưới đây để quét được nhiều bài khách hàng thật nhất:</p>
+            </div>
+
+            <div class="flow-grid">
+              <div class="flow-step">
+                <div class="flow-num">Bước 1 · Đăng nhập</div>
+                <div class="label-strong">Kết nối tài khoản Facebook</div>
+                <p>Vào menu <strong>Kết nối Facebook</strong> bên trái → bấm <strong>Đăng nhập Facebook (1 lần)</strong>. Đăng nhập nick của bạn trên cửa sổ Chrome vừa mở (phiên được lưu tự động trên máy). Khi cần đổi nick hoặc xóa phiên, bấm <strong>Đăng xuất Facebook</strong>.</p>
+              </div>
+
+              <div class="flow-step">
+                <div class="flow-num">Bước 2 · Tìm nhóm</div>
+                <div class="label-strong">Tìm &amp; tham gia Group có khách</div>
+                <p>Ở menu <strong>Khách tiềm năng</strong> → chọn <strong>Săn Job trong Group</strong> → bấm <strong>Tìm Group mới trên FB</strong>. Chọn chủ đề (VD: <em>thiết kế website, freelancer Việt Nam, chủ shop online</em>) → ưu tiên Group trên 10K thành viên &amp; bấm <strong>Mở để tham gia ↗</strong>.</p>
+              </div>
+
+              <div class="flow-step">
+                <div class="flow-num">Bước 3 · Lưu nhóm</div>
+                <div class="label-strong">Lưu danh sách Group săn Job</div>
+                <p>Bấm <strong>+ Lưu quét</strong> ngay trên các Group vừa tìm thấy (hoặc dán link Group bất kỳ vào ô trên cùng rồi bấm <strong>Lưu Group</strong>). Tool đọc được cả Group Kín bạn đã tham gia.</p>
+              </div>
+
+              <div class="flow-step">
+                <div class="flow-num">Bước 4 · Quét Group</div>
+                <div class="label-strong">Quét bài thật &amp; Tiếp cận khách</div>
+                <p>Nhập <strong>Từ khóa tìm trong Group</strong> (mặc định <code>làm web</code>) → bấm <strong>Quét tất cả Group</strong> (hoặc bật <strong>Tự động quét định kỳ</strong>). Sau đó bấm <strong>Đi đến bài viết ↗</strong>, <strong>Liên hệ nhanh</strong> (Zalo/Messenger/Comment) hoặc <strong>Xuất Excel</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card form-card">
+            <div class="section-head">
+              <h2>Cài đặt &amp; chạy độc lập trên máy mới (Windows / macOS)</h2>
+              <p>JobRadar chạy hoàn toàn bằng Node.js thuần — không cần AI Agent, không cần cài Extension, không cần API Key.</p>
             </div>
 
             <div class="grid-2">
@@ -443,7 +479,8 @@
 
               <div class="guide-box">
                 <div class="label-strong">Lệnh khởi chạy (Terminal / CMD)</div>
-                <pre class="code-block">cd fb-lead-hunter
+                <pre class="code-block">git clone https://github.com/banghuu11/JobRadar.git
+cd JobRadar
 npm install
 npm start</pre>
                 <div class="hint" style="margin-top:6px;">Sau đó mở trình duyệt vào <code>http://localhost:3456</code></div>
@@ -451,57 +488,11 @@ npm start</pre>
             </div>
 
             <div class="info-box" style="margin-top: 14px;">
-              <div class="label-strong">Lưu ý bảo mật khi bàn giao source code</div>
+              <div class="label-strong">Cơ chế lọc &amp; Bảo mật</div>
               <p>
-                Chỉ gửi các file/thư mục: <code>server/</code>, <code>public/</code>, <code>package.json</code>, <code>README.md</code>, <code>.env.example</code>.
-                <strong>Không gửi kèm thư mục <code>data/</code></strong> (vì <code>data/fb-profile/</code> chứa phiên đăng nhập Facebook cá nhân của bạn) và không cần gửi <code>node_modules/</code>.
+                Hệ thống dùng Chrome cục bộ (<code>data/fb-profile/</code>), thu thập bài theo từng nhịp cuộn (chống Facebook gỡ DOM), bắt link bài gốc trực tiếp từ GraphQL, và lọc 3 lớp thuần từ khóa (chặn Fanpage <code>Page</code>, chặn bài nhiều hashtag/chào hàng, chỉ giữ bài có tín hiệu khách hỏi thuê). Phiên đăng nhập nằm hoàn toàn trên máy bạn và có thể xóa bất cứ lúc nào bằng nút <strong>Đăng xuất Facebook</strong>.
               </p>
             </div>
-          </div>
-
-          <div class="card form-card">
-            <div class="section-head">
-              <h2>2. Cơ chế hoạt động của hệ thống</h2>
-              <p>Quy trình 4 bước từ lúc kết nối Facebook đến khi tiếp cận khách hàng:</p>
-            </div>
-
-            <div class="flow-grid">
-              <div class="flow-step">
-                <div class="flow-num">01</div>
-                <div class="label-strong">Phiên Chrome cục bộ</div>
-                <p>Dùng <code>playwright-core</code> mở Google Chrome với hồ sơ riêng tại <code>data/fb-profile/</code>. Bạn đăng nhập 1 lần ở menu <strong>Kết nối Facebook</strong>, hệ thống không lưu mật khẩu và giữ phiên trực tiếp trên máy bạn.</p>
-              </div>
-
-              <div class="flow-step">
-                <div class="flow-num">02</div>
-                <div class="label-strong">Quét đa tab &amp; Bắt GraphQL</div>
-                <p>Mở song song tối đa 3 tab (1 từ khóa = 1 tab) hoặc duyệt danh sách Group theo bài mới nhất. Thu thập bài ngay sau từng nhịp cuộn (chống Facebook gỡ DOM), đồng thời bắt gói tin GraphQL nội bộ để lấy chính xác link bài viết gốc (<code>pfbid...</code>) và trả kết quả về ngay khi từng tab xong.</p>
-              </div>
-
-              <div class="flow-step">
-                <div class="flow-num">03</div>
-                <div class="label-strong">Lọc 3 lớp thuần từ khóa (&lt; 1ms)</div>
-                <p>Chặn tên Fanpage Agency/Tuyển dụng → Chặn cụm từ chào hàng/HR (Blacklist) &amp; bỏ dòng footer <code>Website: http...</code> → Bắt buộc có chủ đề làm Website + tín hiệu Người Mua hỏi thuê. Bài bị loại vẫn lưu ở tab <strong>Đã loại bỏ</strong> kèm lý do rõ ràng.</p>
-              </div>
-
-              <div class="flow-step">
-                <div class="flow-num">04</div>
-                <div class="label-strong">Liên hệ 1-Click &amp; Mini CRM</div>
-                <p>Tự trích xuất SĐT/Zalo, Email, link Messenger từ bài viết. Bấm <strong>Đi đến bài viết ↗</strong> để mở thẳng trên Chrome đã đăng nhập, hoặc bấm <strong>Liên hệ nhanh</strong> để copy mẫu Comment/Zalo/Messenger và theo dõi trạng thái chốt đơn.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="card form-card">
-            <div class="section-head">
-              <h2>3. Mẹo săn nhiều khách thật &amp; an toàn tài khoản</h2>
-              <p>Kinh nghiệm thực tế khi vận hành hàng ngày:</p>
-            </div>
-            <ul class="clean-list">
-              <li><strong>Ưu tiên chế độ "Săn Job trong Group":</strong> Phần lớn khách thật đăng tìm dev/làm web nằm trong các Group Freelancer, Chủ shop, Marketing, WordPress (kể cả Group kín — tool đọc được hết các Group bạn đã tham gia).</li>
-              <li><strong>Dùng "Tìm Group mới trên FB":</strong> Tìm các Group trên 10K thành viên &amp; 5+ bài/ngày, bấm <em>Mở để tham gia ↗</em> tự bấm tham gia (tránh auto-join hàng loạt gây checkpoint) rồi bấm <em>+ Lưu quét</em>.</li>
-              <li><strong>Tùy biến từ khóa theo ngách:</strong> Vào menu <strong>Cấu hình</strong> để thêm từ khóa loại trừ nếu thấy dạng bài quảng cáo mới, hoặc thêm từ khóa riêng theo công nghệ bạn làm (WordPress, NextJS, Shopify...).</li>
-            </ul>
           </div>
         </div>
       </section>

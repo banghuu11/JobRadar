@@ -262,6 +262,7 @@ async function refreshScannerStatus() {
     const navDot = $('#fbNavDot');
     const txt = $('#fbStatusText');
     const closeBtn = $('#btnFbClose');
+    const logoutBtn = $('#btnFbLogout');
 
     dot.className = 'status-dot';
     if (navDot) navDot.className = 'status-dot nav-status-dot';
@@ -283,6 +284,7 @@ async function refreshScannerStatus() {
     }
 
     closeBtn.classList.toggle('hidden', !s.browserOpen);
+    if (logoutBtn) logoutBtn.classList.toggle('hidden', !(s.loggedIn || s.hasSavedProfile));
   } catch {}
 }
 
@@ -633,6 +635,22 @@ $('#btnFbClose').addEventListener('click', async () => {
   await api('/api/scanner/close', { method: 'POST' });
   showToast('Đã đóng cửa sổ Chrome quét nền');
   refreshScannerStatus();
+});
+
+$('#btnFbLogout').addEventListener('click', async () => {
+  if (!confirm('Đăng xuất và xóa toàn bộ phiên đăng nhập Facebook đã lưu trên máy này?')) return;
+  const btn = $('#btnFbLogout');
+  btn.disabled = true;
+  try {
+    const res = await api('/api/scanner/logout', { method: 'POST' });
+    showToast(res.message || 'Đã đăng xuất Facebook thành công');
+    setLiveMsg('');
+    await refreshScannerStatus();
+  } catch (err) {
+    showToast(err.message);
+  } finally {
+    btn.disabled = false;
+  }
 });
 
 async function loadMonitorStatus() {

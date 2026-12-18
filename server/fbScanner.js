@@ -360,6 +360,23 @@ export async function closeBrowser() {
   return { ok: true };
 }
 
+export async function logoutFacebook() {
+  if (scanning) {
+    throw new Error('Đang trong lượt quét, vui lòng đợi quét xong rồi đăng xuất.');
+  }
+  await closeBrowser();
+  try {
+    if (fs.existsSync(PROFILE_DIR)) {
+      fs.rmSync(PROFILE_DIR, { recursive: true, force: true });
+    }
+  } catch (err) {
+    throw new Error(`Không thể xóa thư mục phiên đăng nhập: ${err.message}`);
+  }
+  lastLoggedIn = false;
+  lastStatusMessage = 'Đã đăng xuất và xóa sạch phiên Facebook khỏi máy.';
+  return { ok: true, message: lastStatusMessage };
+}
+
 function encodeFbSearchFilters(filters = {}) {
   const obj = {};
   if (filters.recentPosts) {
